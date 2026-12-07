@@ -58,6 +58,8 @@ def model_inputs(name, *, normalized=False):
 
 
 def calibrated_resources(name, architecture):
+    # The calibrated HBM entry is a dense-equivalent logical-byte service rate.
+    # Physical HBM provisioning is specified separately in the hardware configuration.
     rates = read(COMPONENT_CONFIGS / f"{name}.json")["service_rates"]
     if set(rates) != set(architecture["rates"]):
         raise ValueError(f"Component service-rate coverage differs for {name}")

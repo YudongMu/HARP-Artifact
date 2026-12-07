@@ -97,7 +97,7 @@ From this checkout, run the updated six workload profiles with the bundled compo
 python3 -B -m hardware.component_study --fixed --out results/component-rtl/evaluation.json
 ~~~
 
-The report contains effective cycles, latency and H100-relative speedup for HARP and the five baselines. The HARP geometric mean is **12.059703×**. The [timing method](hardware/docs/COMPONENT-TIMING-METHOD.md) describes component scheduling and the [reference run](results/component-profile-update/evaluation.json) contains the per-workload results.
+The report contains effective cycles, latency and H100-relative speedup for HARP and the five baselines. HBM service rates are expressed in dense-reference logical bytes per modeled cycle. The HARP geometric mean is **12.059703×**. The [timing method](hardware/docs/COMPONENT-TIMING-METHOD.md) describes component scheduling and the [reference run](results/component-profile-update/evaluation.json) contains the per-workload results.
 
 ### Archived release reconstruction
 

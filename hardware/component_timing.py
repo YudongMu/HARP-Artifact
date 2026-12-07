@@ -102,6 +102,8 @@ def run_layer(layer, graph, rates, buffer_bytes, plan=dense_plan):
             continue
         stages = plan(node, layer, lanes)
         weights = node["weight_bytes"] if stages.weight_bytes is None else stages.weight_bytes
+        # HBM demand counts logical access bytes under the graph's data representations.
+        # Calibrated HBM rates use dense-reference logical bytes per modeled cycle.
         read = weights + lanes * sum(spilled_input(name, tensors[name]["bytes"]) for name in node["inputs"])
         write = lanes * tensors[output]["bytes"] if output in spilled else 0
 

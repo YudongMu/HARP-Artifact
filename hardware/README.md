@@ -2,6 +2,8 @@
 
 Run `python3 -B -m hardware.component_study --fixed --out results/component-rtl/evaluation.json` from the repository root for the six-workload component simulation. The six-model HARP geometric mean is **12.059703×** relative to the configured H100 latencies. The [timing method](docs/COMPONENT-TIMING-METHOD.md) describes the component service rates and workload inputs.
 
+The calibrated experiment counts logical HBM access bytes and uses dense-equivalent HBM service rates. The timing method documents the logical accounting and the physical bandwidth specified by the hardware configuration.
+
 ## Archived release reconstruction
 
 The active workload descriptions are in `workloads/dataflow/`. Table I supplies the reported widths, head counts and denoising steps. Each graph lists the assumed structure and any discrepancy with the upstream implementation. HARP-specific settings are in `workloads/harp/revised/` and use the model and site values shown in Figures 8 and 9(a).

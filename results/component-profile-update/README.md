@@ -9,7 +9,7 @@ them in refresh-phase attention and to count natural and active plane eliminatio
 Wan inherits the original site values of 13% to 25%. The supplied final skip range
 describes planes skipped after active clearing.
 
-[evaluation.json](evaluation.json) records the effective cycles, latency and speedup for each workload using the calibrated component service rates.
+[evaluation.json](evaluation.json) records the effective cycles, latency and speedup for each workload using the calibrated component service rates. HBM work uses logical access bytes and a dense-equivalent service rate under the fixed calibration.
 
 To replay this evaluation, run from the repository root with a new output path.
 
