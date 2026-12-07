@@ -1,6 +1,6 @@
 # HARP hardware artifact
 
-Run `python3 -B -m hardware.component_study --fixed --out results/component-rtl/evaluation.json` from the repository root for the six-workload component simulation. The [timing method](docs/COMPONENT-TIMING-METHOD.md) describes the fixed parameters and workload inputs.
+Run `python3 -B -m hardware.component_study --fixed --out results/component-rtl/evaluation.json` from the repository root for the six-workload component simulation. The six-model HARP geometric mean is **12.059703×** relative to the configured H100 latencies. The [timing method](docs/COMPONENT-TIMING-METHOD.md) describes the component service rates and workload inputs.
 
 ## Archived release reconstruction
 

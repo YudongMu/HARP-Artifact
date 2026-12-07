@@ -1,9 +1,15 @@
 {
-  "cycle_scale": 0.059960118454924695,
   "buffer_bytes": 100663296,
+  "evidence": "SIMD64 QPU times 32 native MPCs; inherited issue throughput proxy; SAR index rate is provisional. Score cache assumed resident in modeled attention stream.",
   "rates": {
-    "sar": 64,
-    "qpu": 2048
+    "qpu": 2048,
+    "sar": 64
   },
-  "evidence": "SIMD64 QPU times 32 native MPCs; inherited issue throughput proxy; SAR index rate is provisional. Score cache assumed resident in modeled attention stream."
+  "service_rates": {
+    "hbm": 20013.302690555985,
+    "pe": 136624.14636752885,
+    "qpu": 34156.03659188221,
+    "sar": 1067.3761434963192,
+    "vector": 34156.03659188221
+  }
 }

@@ -1,10 +1,17 @@
 {
-  "cycle_scale": 0.13789694295508564,
   "buffer_bytes": 100663296,
+  "evidence": "AdapTME service rates are provisional values/cycle; matrix work follows retained token proxy.",
   "rates": {
+    "merge": 2048,
     "scratchpad": 8192,
-    "sign_compare": 8192,
-    "merge": 2048
+    "sign_compare": 8192
   },
-  "evidence": "AdapTME service rates are provisional values/cycle; matrix work follows retained token proxy."
+  "service_rates": {
+    "hbm": 8702.150854720916,
+    "merge": 14851.670792057032,
+    "pe": 59406.683168228126,
+    "scratchpad": 59406.683168228126,
+    "sign_compare": 59406.683168228126,
+    "vector": 14851.670792057032
+  }
 }

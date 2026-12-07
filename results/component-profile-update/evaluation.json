@@ -3,7 +3,7 @@
   "fixed_parameter_timing": {
     "matched_npu": {
       "geomean_speedup": {
-        "all": 6.735878440940952,
+        "all": 6.735522602237324,
         "budget": 3.6967203089351535,
         "planeclear": 3.3776176175902224,
         "residual": 1.3345343237081044
@@ -13,14 +13,14 @@
       "workloads": {
         "dit-xl2-512": {
           "latency_ms": {
-            "all": 97.5728745,
+            "all": 97.59049999999999,
             "budget": 179.40864589525597,
             "planeclear": 170.98427781989213,
             "residual": 582.9726458490413
           },
           "matched_npu_dense_ms": 642.9879233880198,
           "speedup": {
-            "all": 6.589822496087474,
+            "all": 6.588632329868377,
             "budget": 3.5839294153271464,
             "planeclear": 3.760509045546966,
             "residual": 1.1029469872494142
@@ -28,14 +28,14 @@
         },
         "flux1-dev": {
           "latency_ms": {
-            "all": 1470.575975,
+            "all": 1470.6094999999998,
             "budget": 2700.302486175339,
             "planeclear": 2615.047171756758,
             "residual": 8111.350789334485
           },
           "matched_npu_dense_ms": 9077.531455736826,
           "speedup": {
-            "all": 6.172772852308311,
+            "all": 6.1726321336403895,
             "budget": 3.3616720727439993,
             "planeclear": 3.471268722712427,
             "residual": 1.1191146445882676
@@ -43,14 +43,14 @@
         },
         "latte-1": {
           "latency_ms": {
-            "all": 2998.1149295,
+            "all": 2998.1531999999997,
             "budget": 5650.024709956924,
             "planeclear": 6870.065969676357,
             "residual": 14732.459219710132
           },
           "matched_npu_dense_ms": 23136.13434555292,
           "speedup": {
-            "all": 7.716893744767606,
+            "all": 7.716795241001335,
             "budget": 4.094873125914048,
             "planeclear": 3.3676728065891983,
             "residual": 1.5704190319155782
@@ -58,14 +58,14 @@
         },
         "opensora-v13": {
           "latency_ms": {
-            "all": 89871.567841,
+            "all": 89871.67868,
             "budget": 164715.32802213274,
             "planeclear": 204213.18544404244,
             "residual": 388994.1886349314
           },
           "matched_npu_dense_ms": 608433.4899410972,
           "speedup": {
-            "all": 6.770033110110336,
+            "all": 6.770024760609014,
             "budget": 3.6938486372035895,
             "planeclear": 2.979403551333454,
             "residual": 1.5641197419329784
@@ -73,14 +73,14 @@
         },
         "sd3-medium": {
           "latency_ms": {
-            "all": 171.508263,
+            "all": 171.525095,
             "budget": 315.0692191452275,
             "planeclear": 320.10597941278365,
             "residual": 950.0301060122304
           },
           "matched_npu_dense_ms": 1142.1565071774128,
           "speedup": {
-            "all": 6.659483847594053,
+            "all": 6.658830343031804,
             "budget": 3.6250970827173976,
             "planeclear": 3.568057395468321,
             "residual": 1.20223190817777
@@ -88,14 +88,14 @@
         },
         "wan21-14b-81f": {
           "latency_ms": {
-            "all": 42528.9324815,
+            "all": 42528.9928,
             "budget": 72656.8312756733,
             "planeclear": 88345.62975316028,
             "residual": 181111.72164058877
           },
           "matched_npu_dense_ms": 280686.8279076518,
           "speedup": {
-            "all": 6.599902972635158,
+            "all": 6.599893612050266,
             "budget": 3.863185649298063,
             "planeclear": 3.177144457421349,
             "residual": 1.5497993468620825
@@ -105,218 +105,218 @@
     },
     "methods": {
       "adaptiv": {
-        "geomean_speedup_vs_configured_h100": 2.420410078860191,
+        "geomean_speedup_vs_configured_h100": 2.420391402171648,
         "workloads": {
           "dit-xl2-512": {
-            "effective_cycles": 439189794,
-            "latency_ms": 219.594897,
-            "speedup_vs_configured_h100": 4.863425810846597
+            "effective_cycles": 439206600,
+            "latency_ms": 219.6033,
+            "speedup_vs_configured_h100": 4.863239714521595
           },
           "flux1-dev": {
-            "effective_cycles": 25071392664,
-            "latency_ms": 12535.696332000001,
-            "speedup_vs_configured_h100": 1.2629039409312328
+            "effective_cycles": 25071420550,
+            "latency_ms": 12535.710275,
+            "speedup_vs_configured_h100": 1.2629025362505837
           },
           "latte-1": {
-            "effective_cycles": 20419035166,
-            "latency_ms": 10209.517583,
-            "speedup_vs_configured_h100": 4.140377902907618
+            "effective_cycles": 20419072800,
+            "latency_ms": 10209.536399999999,
+            "speedup_vs_configured_h100": 4.140370271856811
           },
           "opensora-v13": {
-            "effective_cycles": 609343450599,
-            "latency_ms": 304671.7252995,
-            "speedup_vs_configured_h100": 3.8145254826569475
+            "effective_cycles": 609343565600,
+            "latency_ms": 304671.78280000004,
+            "speedup_vs_configured_h100": 3.814524762744126
           },
           "sd3-medium": {
-            "effective_cycles": 3295968969,
-            "latency_ms": 1647.9844845,
-            "speedup_vs_configured_h100": 1.2087139100732232
+            "effective_cycles": 3295984300,
+            "latency_ms": 1647.99215,
+            "speedup_vs_configured_h100": 1.2087082878398419
           },
           "wan21-14b-81f": {
-            "effective_cycles": 611715086727,
-            "latency_ms": 305857.5433635,
-            "speedup_vs_configured_h100": 1.714814234209241
+            "effective_cycles": 611715232000,
+            "latency_ms": 305857.616,
+            "speedup_vs_configured_h100": 1.7148138269671205
           }
         }
       },
       "bitred": {
-        "geomean_speedup_vs_configured_h100": 2.237536483705805,
+        "geomean_speedup_vs_configured_h100": 2.237516656779794,
         "workloads": {
           "dit-xl2-512": {
-            "effective_cycles": 449958496,
-            "latency_ms": 224.97924799999998,
-            "speedup_vs_configured_h100": 4.747031112842906
+            "effective_cycles": 449978200,
+            "latency_ms": 224.9891,
+            "speedup_vs_configured_h100": 4.746823246103922
           },
           "flux1-dev": {
-            "effective_cycles": 26724540911,
-            "latency_ms": 13362.2704555,
-            "speedup_vs_configured_h100": 1.1847822084370174
+            "effective_cycles": 26724576350,
+            "latency_ms": 13362.288175,
+            "speedup_vs_configured_h100": 1.184780637317755
           },
           "latte-1": {
-            "effective_cycles": 19440905302,
-            "latency_ms": 9720.452651,
-            "speedup_vs_configured_h100": 4.34869265019786
+            "effective_cycles": 19440979600,
+            "latency_ms": 9720.4898,
+            "speedup_vs_configured_h100": 4.348676030707836
           },
           "opensora-v13": {
-            "effective_cycles": 559722328415,
-            "latency_ms": 279861.1642075,
-            "speedup_vs_configured_h100": 4.1526950096524144
+            "effective_cycles": 559722483600,
+            "latency_ms": 279861.2418,
+            "speedup_vs_configured_h100": 4.152693858303318
           },
           "sd3-medium": {
-            "effective_cycles": 4088152150,
-            "latency_ms": 2044.076075,
-            "speedup_vs_configured_h100": 0.9744949292065854
+            "effective_cycles": 4088167750,
+            "latency_ms": 2044.083875,
+            "speedup_vs_configured_h100": 0.974491210640757
           },
           "wan21-14b-81f": {
-            "effective_cycles": 827321775621,
-            "latency_ms": 413660.8878105,
-            "speedup_vs_configured_h100": 1.2679198939404461
+            "effective_cycles": 827321888000,
+            "latency_ms": 413660.94399999996,
+            "speedup_vs_configured_h100": 1.2679197217129592
           }
         }
       },
       "ditto": {
-        "geomean_speedup_vs_configured_h100": 2.2422350984876953,
+        "geomean_speedup_vs_configured_h100": 2.2422146403474787,
         "workloads": {
           "dit-xl2-512": {
-            "effective_cycles": 428924906,
-            "latency_ms": 214.462453,
-            "speedup_vs_configured_h100": 4.979815697622372
+            "effective_cycles": 428943424,
+            "latency_ms": 214.471712,
+            "speedup_vs_configured_h100": 4.979600713030164
           },
           "flux1-dev": {
-            "effective_cycles": 25456368670,
-            "latency_ms": 12728.184335,
-            "speedup_vs_configured_h100": 1.243805077246314
+            "effective_cycles": 25456405827,
+            "latency_ms": 12728.202913500001,
+            "speedup_vs_configured_h100": 1.2438032617478667
           },
           "latte-1": {
-            "effective_cycles": 17789566040,
-            "latency_ms": 8894.78302,
-            "speedup_vs_configured_h100": 4.752365617570736
+            "effective_cycles": 17789625700,
+            "latency_ms": 8894.812849999998,
+            "speedup_vs_configured_h100": 4.752349679847396
           },
           "opensora-v13": {
-            "effective_cycles": 559837253389,
-            "latency_ms": 279918.6266945,
-            "speedup_vs_configured_h100": 4.151842532681428
+            "effective_cycles": 559837532128,
+            "latency_ms": 279918.766064,
+            "speedup_vs_configured_h100": 4.1518404655094905
           },
           "sd3-medium": {
-            "effective_cycles": 4256060168,
-            "latency_ms": 2128.030084,
-            "speedup_vs_configured_h100": 0.9360496287044032
+            "effective_cycles": 4256086263,
+            "latency_ms": 2128.0431315,
+            "speedup_vs_configured_h100": 0.9360438895784664
           },
           "wan21-14b-81f": {
-            "effective_cycles": 944266499309,
-            "latency_ms": 472133.2496545,
-            "speedup_vs_configured_h100": 1.1108916166862068
+            "effective_cycles": 944266621760,
+            "latency_ms": 472133.31088,
+            "speedup_vs_configured_h100": 1.1108914726275412
           }
         }
       },
       "dstar": {
-        "geomean_speedup_vs_configured_h100": 3.8184700563173934,
+        "geomean_speedup_vs_configured_h100": 3.818411578745783,
         "workloads": {
           "dit-xl2-512": {
-            "effective_cycles": 260239630,
-            "latency_ms": 130.119815,
-            "speedup_vs_configured_h100": 8.207692963596667
+            "effective_cycles": 260259944,
+            "latency_ms": 130.129972,
+            "speedup_vs_configured_h100": 8.207052330726698
           },
           "flux1-dev": {
-            "effective_cycles": 20281624108,
-            "latency_ms": 10140.812054,
-            "speedup_vs_configured_h100": 1.5611550845925974
+            "effective_cycles": 20281662385,
+            "latency_ms": 10140.8311925,
+            "speedup_vs_configured_h100": 1.5611521382693603
           },
           "latte-1": {
-            "effective_cycles": 11134681202,
-            "latency_ms": 5567.340601,
-            "speedup_vs_configured_h100": 7.592720479937455
+            "effective_cycles": 11134733848,
+            "latency_ms": 5567.366924,
+            "speedup_vs_configured_h100": 7.592684580887882
           },
           "opensora-v13": {
-            "effective_cycles": 347710484223,
-            "latency_ms": 173855.2421115,
-            "speedup_vs_configured_h100": 6.684745572725675
+            "effective_cycles": 347710594056,
+            "latency_ms": 173855.297028,
+            "speedup_vs_configured_h100": 6.684743461183281
           },
           "sd3-medium": {
-            "effective_cycles": 2142126102,
-            "latency_ms": 1071.063051,
-            "speedup_vs_configured_h100": 1.859780120451564
+            "effective_cycles": 2142140559,
+            "latency_ms": 1071.0702795,
+            "speedup_vs_configured_h100": 1.8597675690617461
           },
           "wan21-14b-81f": {
-            "effective_cycles": 409299280039,
-            "latency_ms": 204649.6400195,
-            "speedup_vs_configured_h100": 2.5628624069410733
+            "effective_cycles": 409299341920,
+            "latency_ms": 204649.67096000002,
+            "speedup_vs_configured_h100": 2.5628620194679637
           }
         }
       },
       "exion": {
-        "geomean_speedup_vs_configured_h100": 2.3316325612099145,
+        "geomean_speedup_vs_configured_h100": 2.331614077741579,
         "workloads": {
           "dit-xl2-512": {
-            "effective_cycles": 392726824,
-            "latency_ms": 196.36341199999998,
-            "speedup_vs_configured_h100": 5.438811024530375
+            "effective_cycles": 392742112,
+            "latency_ms": 196.37105599999998,
+            "speedup_vs_configured_h100": 5.438599311703046
           },
           "flux1-dev": {
-            "effective_cycles": 37249768006,
-            "latency_ms": 18624.884003,
-            "speedup_vs_configured_h100": 0.8500122898725149
+            "effective_cycles": 37249803430,
+            "latency_ms": 18624.901715,
+            "speedup_vs_configured_h100": 0.8500114815236758
           },
           "latte-1": {
-            "effective_cycles": 17184759855,
-            "latency_ms": 8592.3799275,
-            "speedup_vs_configured_h100": 4.91962196232855
+            "effective_cycles": 17184812568,
+            "latency_ms": 8592.406284,
+            "speedup_vs_configured_h100": 4.9196068717925625
           },
           "opensora-v13": {
-            "effective_cycles": 539472788299,
-            "latency_ms": 269736.39414949995,
-            "speedup_vs_configured_h100": 4.308569719204703
+            "effective_cycles": 539472914624,
+            "latency_ms": 269736.45731200004,
+            "speedup_vs_configured_h100": 4.308568710293865
           },
           "sd3-medium": {
-            "effective_cycles": 3435469558,
-            "latency_ms": 1717.734779,
-            "speedup_vs_configured_h100": 1.1596329039571713
+            "effective_cycles": 3435484150,
+            "latency_ms": 1717.742075,
+            "speedup_vs_configured_h100": 1.1596279784903096
           },
           "wan21-14b-81f": {
-            "effective_cycles": 741856937312,
-            "latency_ms": 370928.468656,
-            "speedup_vs_configured_h100": 1.4139892548566075
+            "effective_cycles": 741857038720,
+            "latency_ms": 370928.51936,
+            "speedup_vs_configured_h100": 1.4139890615716284
           }
         }
       },
       "harp": {
-        "geomean_speedup_vs_configured_h100": 12.060340513595532,
+        "geomean_speedup_vs_configured_h100": 12.059703397594806,
         "workloads": {
           "dit-xl2-512": {
-            "effective_cycles": 195145749,
-            "latency_ms": 97.5728745,
-            "speedup_vs_configured_h100": 10.945495820152352
+            "effective_cycles": 195181000,
+            "latency_ms": 97.59049999999999,
+            "speedup_vs_configured_h100": 10.943518990065632
           },
           "flux1-dev": {
-            "effective_cycles": 2941151950,
-            "latency_ms": 1470.575975,
-            "speedup_vs_configured_h100": 10.7654283553762
+            "effective_cycles": 2941219000,
+            "latency_ms": 1470.6094999999998,
+            "speedup_vs_configured_h100": 10.765182939454698
           },
           "latte-1": {
-            "effective_cycles": 5996229859,
-            "latency_ms": 2998.1149295,
-            "speedup_vs_configured_h100": 14.0992797120855
+            "effective_cycles": 5996306400,
+            "latency_ms": 2998.1531999999997,
+            "speedup_vs_configured_h100": 14.099099739132745
           },
           "opensora-v13": {
-            "effective_cycles": 179743135682,
-            "latency_ms": 89871.567841,
-            "speedup_vs_configured_h100": 12.93154317788375
+            "effective_cycles": 179743357360,
+            "latency_ms": 89871.67868,
+            "speedup_vs_configured_h100": 12.931527229374327
           },
           "sd3-medium": {
-            "effective_cycles": 343016526,
-            "latency_ms": 171.508263,
-            "speedup_vs_configured_h100": 11.614261232416538
+            "effective_cycles": 343050190,
+            "latency_ms": 171.525095,
+            "speedup_vs_configured_h100": 11.613121508546607
           },
           "wan21-14b-81f": {
-            "effective_cycles": 85057864963,
-            "latency_ms": 42528.9324815,
-            "speedup_vs_configured_h100": 12.332519026386368
+            "effective_cycles": 85057985600,
+            "latency_ms": 42528.9928,
+            "speedup_vs_configured_h100": 12.332501535282066
           }
         }
       }
     },
-    "parameters_sha256": "d225f1e308f46a0a21650f3435551f7375d0f4822f88c8b8ca861ccb21110ed0"
+    "parameters_sha256": "51584e447ee01b27baf1887985540935e18b02fca4be61e78f14037b3f647e25"
   },
   "model": "fixed_component_timing",
-  "schema_version": 1
+  "schema_version": 2
 }

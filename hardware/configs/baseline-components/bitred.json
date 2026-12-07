@@ -1,8 +1,13 @@
 {
-  "cycle_scale": 0.08478442297850156,
   "buffer_bytes": 100663296,
+  "evidence": "cal.adis and cal.red modeled separately. Dispatch throughput is provisional.",
   "rates": {
     "dispatch": 2048
   },
-  "evidence": "cal.adis and cal.red modeled separately. Dispatch throughput is provisional."
+  "service_rates": {
+    "dispatch": 24155.380529266597,
+    "hbm": 14153.543278867148,
+    "pe": 96621.52211706639,
+    "vector": 24155.380529266597
+  }
 }

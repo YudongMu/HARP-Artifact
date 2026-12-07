@@ -1,8 +1,13 @@
 {
-  "cycle_scale": 0.10696666839590216,
   "buffer_bytes": 100663296,
+  "evidence": "Encoding throughput and full previous-output HBM residency are provisional.",
   "rates": {
     "encoding": 1024
   },
-  "evidence": "Encoding throughput and full previous-output HBM residency are provisional."
+  "service_rates": {
+    "encoding": 9573.075569765328,
+    "hbm": 11218.447933318745,
+    "pe": 76584.60455812262,
+    "vector": 19146.151139530655
+  }
 }

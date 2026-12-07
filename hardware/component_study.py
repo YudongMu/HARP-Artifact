@@ -1,19 +1,16 @@
 """Run component timing sensitivities with configured work and resource rates."""
 
 import argparse
-from hashlib import sha256
-import json
-from math import ceil, isfinite
 from pathlib import Path
 from statistics import geometric_mean
 
 from .baselines.common import PERFORMANCE_INPUTS, ROOT, digest, read, write
 from .baselines.component_compare import BASELINES
-from .baselines.components.common import COMPONENT_CONFIGS, model_inputs, workload_profile
+from .baselines.components.common import COMPONENT_CONFIGS, calibrated_resources, model_inputs, workload_profile
 from .component_timing import run_graph
 from .dataflow import build, read_workloads
 from .harp_ablation import run
-from .harp_workload import compile_workload, load_profiles
+from .harp_workload import compile_workload, fingerprint, load_profiles
 from .matched_npu_ablation import reconstruct as matched_npu_timing
 
 
@@ -56,48 +53,27 @@ def aggregate(rows):
     }
 
 
-def component_methods(report):
-    return {
-        "harp": report["harp"]["current"]["workloads"],
-        **{name: cases["current"]["workloads"] for name, cases in report["baselines"].items()},
-    }
-
-
-def scaled_timing(row, scale, clock_hz):
-    if not isfinite(scale) or scale <= 0:
-        raise ValueError("Cycle scale must be positive and finite")
-    cycles = ceil(row["cycles"] * scale)
-    return {"effective_cycles": cycles, "latency_ms": cycles / clock_hz * 1000}
-
-
-def load_cycle_scales(methods, parameters_path):
-    if parameters_path is not None:
-        parameters = read(parameters_path)
-        scales = parameters["cycle_scale"]
-        if parameters["schema_version"] != 1 or set(scales) != set(methods):
-            raise ValueError("Timing parameters and simulator coverage differ")
-        return scales, digest(parameters_path)
-
-    scales = {method: read(COMPONENT_CONFIGS / f"{method}.json")["cycle_scale"]
-              for method in methods}
-    # Keep the v1 parameter fingerprint comparable with archived evaluations.
-    parameters = {"schema_version": 1, "cycle_scale": scales}
-    encoded = json.dumps(parameters, sort_keys=True, indent=2, allow_nan=False) + "\n"
-    return scales, sha256(encoded.encode("utf-8")).hexdigest()
-
-
-def fixed_parameter_timing(report, inputs, parameters_path, harp_clock, baseline_clock):
-    methods = component_methods(report)
-    scales, parameters_sha256 = load_cycle_scales(methods, parameters_path)
+def fixed_parameter_timing(graphs, profiles, inputs, hardware, backend):
     results = {}
-    for method, rows in methods.items():
-        clock = harp_clock if method == "harp" else baseline_clock
+    for method in ("harp", *BASELINES):
+        if method == "harp":
+            config = calibrated_resources(method, hardware)
+        else:
+            profile, _, architecture, _ = model_inputs(method, normalized=True)
+            config = calibrated_resources(method, architecture)
         estimates = {}
-        for name, row in rows.items():
-            estimate = scaled_timing(row, scales[method], clock)
+        for name, graph in graphs.items():
+            if method == "harp":
+                tasks = compile_workload(graph, profiles[name], "combined")
+                outcome = run(graph, tasks, config, backend)
+            else:
+                phases = BASELINES[method].phases(graph, workload_profile(profile, name))
+                outcome = run_graph(graph, config, phases)
+            latency_ms = outcome["seconds"] * 1000
             estimates[name] = {
-                **estimate,
-                "speedup_vs_configured_h100": inputs[name]["h100_reference_ms"] / estimate["latency_ms"],
+                "effective_cycles": outcome["cycles"],
+                "latency_ms": latency_ms,
+                "speedup_vs_configured_h100": inputs[name]["h100_reference_ms"] / latency_ms,
             }
         results[method] = {
             "workloads": estimates,
@@ -106,18 +82,16 @@ def fixed_parameter_timing(report, inputs, parameters_path, harp_clock, baseline
         }
     harp_ms = {name: row["latency_ms"] for name, row in results["harp"]["workloads"].items()}
     matched = matched_npu_timing(read(ROOT / "workloads/harp/matched-npu.json"), harp_ms)
-    return {"parameters_sha256": parameters_sha256, "methods": results,
+    hashes = {method: digest(COMPONENT_CONFIGS / f"{method}.json") for method in results}
+    return {"parameters_sha256": fingerprint(hashes), "methods": results,
             "matched_npu": matched}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
-    timing = parser.add_mutually_exclusive_group()
-    timing.add_argument("--fixed", action="store_true",
-                        help="Replay the six updated profiles with the bundled timing parameters")
-    timing.add_argument("--timing-parameters", type=Path,
-                        help="Apply a timing parameter file to the original study profiles")
+    parser.add_argument("--fixed", action="store_true",
+                        help="Replay the six updated profiles with calibrated component service rates")
     args = parser.parse_args()
     inputs = read(PERFORMANCE_INPUTS)["workloads"]
     specs = read_workloads(ROOT / "workloads/dataflow")
@@ -129,6 +103,12 @@ def main():
     legacy_path = ROOT / "workloads/harp/matched-npu.json"
     hardware = read(hardware_path)["hardware"]
     backends = read(backends_path)["backends"]
+    if args.fixed:
+        fixed = fixed_parameter_timing(graphs, profiles, inputs, hardware, backends["harp"])
+        write(args.out, {"schema_version": 2, "model": "fixed_component_timing",
+                         "algorithm_profiles_sha256": profile_sha256,
+                         "fixed_parameter_timing": fixed})
+        return
     current_issue = backends["harp"]["sparse_issue_utilization"]
     current_pe = hardware["rates"]["pe"]
     legacy_tflops = read(legacy_path)["dense_peak_tflops"]
@@ -195,13 +175,6 @@ def main():
         "harp": results,
         "baselines": baselines,
     }
-    if args.fixed or args.timing_parameters is not None:
-        baseline_clock = read(ROOT / "configs/baseline-comparison.json")["normalized"]["clock_hz"]
-        fixed = fixed_parameter_timing(report, inputs, args.timing_parameters,
-                                       hardware["clock_hz"], baseline_clock)
-        report = {"schema_version": 1, "model": "fixed_component_timing",
-                  "algorithm_profiles_sha256": profile_sha256,
-                  "fixed_parameter_timing": fixed}
     write(args.out, report)
 
 

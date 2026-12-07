@@ -1,7 +1,7 @@
 """Helpers for baseline component phase definitions."""
 
 import argparse
-from math import ceil
+from math import ceil, isfinite
 from pathlib import Path
 
 from ...component_timing import Plan, Stage, run_graph
@@ -55,6 +55,15 @@ def model_inputs(name, *, normalized=False):
                   "hbm": peak["hbm_bytes_per_cycle"], **timing["rates"]},
     }
     return profile, timing, architecture, (profile_path, timing_path)
+
+
+def calibrated_resources(name, architecture):
+    rates = read(COMPONENT_CONFIGS / f"{name}.json")["service_rates"]
+    if set(rates) != set(architecture["rates"]):
+        raise ValueError(f"Component service-rate coverage differs for {name}")
+    if any(not isfinite(rate) or rate <= 0 for rate in rates.values()):
+        raise ValueError(f"Component service rates must be positive and finite for {name}")
+    return {**architecture, "rates": rates}
 
 
 def workload_profile(profile, name):

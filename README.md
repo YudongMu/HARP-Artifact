@@ -4,7 +4,7 @@ HARP combines residual-compensated attention windows with selective removal of B
 
 | Workflow | Entry point | Reference result |
 |---|---|---|
-| Six-model component simulation | [Quick start](#performance-reconstruction) | 12.060× geometric mean against the configured H100 Dense latencies |
+| Six-model component simulation | [Quick start](#performance-reconstruction) | 12.059703× geometric mean against the configured H100 Dense latencies |
 | DiT paired quality | [DiT paired FID](#dit-paired-fid) | Four configurations on 100 matched inputs, plus a 5,000-image Dense and Residual comparison |
 | Wan paired quality | [Wan VBench](#wan-vbench) | **80.274 VBench** for Combined and **80.370** for Dense on the same 22 inputs |
 
@@ -91,13 +91,13 @@ The [asset inventory](assets/README.md#asset-inventory) records the required lay
 
 ## Performance reconstruction
 
-From this checkout, run the updated six workload profiles with the bundled component timing parameters. Choose a new output path.
+From this checkout, run the updated six workload profiles with the bundled component service rates. Choose a new output path.
 
 ~~~bash
 python3 -B -m hardware.component_study --fixed --out results/component-rtl/evaluation.json
 ~~~
 
-The report contains effective cycles, latency and H100-relative speedup for HARP and the five baselines. The HARP geometric mean is **12.060×**. The [timing method](hardware/docs/COMPONENT-TIMING-METHOD.md) identifies the configuration and the [reference run](results/component-profile-update/evaluation.json) contains the per-workload results.
+The report contains effective cycles, latency and H100-relative speedup for HARP and the five baselines. The HARP geometric mean is **12.059703×**. The [timing method](hardware/docs/COMPONENT-TIMING-METHOD.md) describes component scheduling and the [reference run](results/component-profile-update/evaluation.json) contains the per-workload results.
 
 ### Archived release reconstruction
 
