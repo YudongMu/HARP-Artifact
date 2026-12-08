@@ -57,10 +57,13 @@ def model_inputs(name, *, normalized=False):
     return profile, timing, architecture, (profile_path, timing_path)
 
 
-def calibrated_resources(name, architecture):
+def calibrated_resources(name, architecture, *, workload=None):
     # The calibrated HBM entry is a dense-equivalent logical-byte service rate.
     # Physical HBM provisioning is specified separately in the hardware configuration.
-    rates = read(COMPONENT_CONFIGS / f"{name}.json")["service_rates"]
+    settings = read(COMPONENT_CONFIGS / f"{name}.json")
+    rates = dict(settings["service_rates"])
+    if workload is not None and "workload_pe_service_rates" in settings:
+        rates["pe"] = settings["workload_pe_service_rates"][workload]
     if set(rates) != set(architecture["rates"]):
         raise ValueError(f"Component service-rate coverage differs for {name}")
     if any(not isfinite(rate) or rate <= 0 for rate in rates.values()):

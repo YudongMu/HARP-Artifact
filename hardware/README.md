@@ -1,8 +1,8 @@
 # HARP hardware artifact
 
-Run `python3 -B -m hardware.component_study --fixed --out results/component-rtl/evaluation.json` from the repository root for the six-workload component simulation. The six-model HARP geometric mean is **12.059703×** relative to the configured H100 latencies. The [timing method](docs/COMPONENT-TIMING-METHOD.md) describes the component service rates and workload inputs.
+Run `python3 -B -m hardware.component_study --fixed --out results/component-rtl/evaluation.json` from the repository root for the six-workload component simulation. The six-model HARP geometric mean is **12.059703×** relative to the configured H100 latencies and **3.206407×** relative to DSTAR. The [timing method](docs/COMPONENT-TIMING-METHOD.md) describes the component service rates and workload inputs.
 
-The calibrated experiment counts logical HBM access bytes and uses dense-equivalent HBM service rates. The timing method documents the logical accounting and the physical bandwidth specified by the hardware configuration.
+The calibrated experiment counts logical HBM access bytes and uses dense-equivalent HBM service rates. DSTAR selects the author-supplied PE service rate for each workload from `workload_pe_service_rates` in [dstar.json](configs/baseline-components/dstar.json). The timing method documents the logical accounting and the physical bandwidth specified by the hardware configuration.
 
 ## Archived release reconstruction
 

@@ -33,28 +33,31 @@ class FixedComponentReplayTest(unittest.TestCase):
 
 
     def test_report_cycles_come_directly_from_calibrated_component_scheduling(self):
-        name = "dit-xl2-512"
         specs = read_workloads(ROOT / "workloads/dataflow")
-        graph = build(specs[name])
+        graphs = {name: build(spec) for name, spec in specs.items()}
         profiles, _ = load_profiles(ROOT / "workloads/harp/component-profile-update", set(specs))
         report = read(ROOT.parent / "results/component-profile-update/evaluation.json")
         for method in ("harp", *BASELINES):
-            with self.subTest(method=method):
-                timing = read(COMPONENT_CONFIGS / f"{method}.json")
-                self.assertNotIn("cycle_scale", timing)
-                if method == "harp":
-                    resources = read(ROOT / "configs/harp.json")["hardware"]
-                else:
-                    profile, _, resources, _ = model_inputs(method, normalized=True)
-                self.assertEqual(set(timing["service_rates"]), set(resources["rates"]))
-                resources = {**resources, "rates": timing["service_rates"]}
-                if method == "harp":
-                    work = compile_workload(graph, profiles[name], "combined")
-                    backend = read(ROOT / "configs/harp-ablation.json")["backends"]["harp"]
-                    outcome = run(graph, work, resources, backend)
-                else:
-                    phases = BASELINES[method].phases(graph, workload_profile(profile, name))
-                    outcome = run_graph(graph, resources, phases)
-                actual = report["fixed_parameter_timing"]["methods"][method]["workloads"][name]
-                self.assertEqual(actual["effective_cycles"], outcome["cycles"])
-                self.assertEqual(actual["latency_ms"], outcome["seconds"] * 1000)
+            timing = read(COMPONENT_CONFIGS / f"{method}.json")
+            self.assertNotIn("cycle_scale", timing)
+            if method == "harp":
+                architecture = read(ROOT / "configs/harp.json")["hardware"]
+            else:
+                profile, _, architecture, _ = model_inputs(method, normalized=True)
+            self.assertEqual(set(timing["service_rates"]), set(architecture["rates"]))
+            for name, graph in graphs.items():
+                with self.subTest(method=method, workload=name):
+                    rates = dict(timing["service_rates"])
+                    if "workload_pe_service_rates" in timing:
+                        rates["pe"] = timing["workload_pe_service_rates"][name]
+                    resources = {**architecture, "rates": rates}
+                    if method == "harp":
+                        work = compile_workload(graph, profiles[name], "combined")
+                        backend = read(ROOT / "configs/harp-ablation.json")["backends"]["harp"]
+                        outcome = run(graph, work, resources, backend)
+                    else:
+                        phases = BASELINES[method].phases(graph, workload_profile(profile, name))
+                        outcome = run_graph(graph, resources, phases)
+                    actual = report["fixed_parameter_timing"]["methods"][method]["workloads"][name]
+                    self.assertEqual(actual["effective_cycles"], outcome["cycles"])
+                    self.assertEqual(actual["latency_ms"], outcome["seconds"] * 1000)

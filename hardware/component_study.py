@@ -57,12 +57,12 @@ def fixed_parameter_timing(graphs, profiles, inputs, hardware, backend):
     results = {}
     for method in ("harp", *BASELINES):
         if method == "harp":
-            config = calibrated_resources(method, hardware)
+            architecture = hardware
         else:
             profile, _, architecture, _ = model_inputs(method, normalized=True)
-            config = calibrated_resources(method, architecture)
         estimates = {}
         for name, graph in graphs.items():
+            config = calibrated_resources(method, architecture, workload=name)
             if method == "harp":
                 tasks = compile_workload(graph, profiles[name], "combined")
                 outcome = run(graph, tasks, config, backend)

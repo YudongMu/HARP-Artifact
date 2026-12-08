@@ -210,37 +210,37 @@
         }
       },
       "dstar": {
-        "geomean_speedup_vs_configured_h100": 3.818411578745783,
+        "geomean_speedup_vs_configured_h100": 3.7611263514038122,
         "workloads": {
           "dit-xl2-512": {
-            "effective_cycles": 260259944,
-            "latency_ms": 130.129972,
-            "speedup_vs_configured_h100": 8.207052330726698
+            "effective_cycles": 635193608,
+            "latency_ms": 317.596804,
+            "speedup_vs_configured_h100": 3.362702258175117
           },
           "flux1-dev": {
-            "effective_cycles": 20281662385,
-            "latency_ms": 10140.8311925,
-            "speedup_vs_configured_h100": 1.5611521382693603
+            "effective_cycles": 8634843113,
+            "latency_ms": 4317.4215565,
+            "speedup_vs_configured_h100": 3.6668599748304422
           },
           "latte-1": {
-            "effective_cycles": 11134733848,
-            "latency_ms": 5567.366924,
-            "speedup_vs_configured_h100": 7.592684580887882
+            "effective_cycles": 21080683120,
+            "latency_ms": 10540.34156,
+            "speedup_vs_configured_h100": 4.010426109948566
           },
           "opensora-v13": {
-            "effective_cycles": 347710594056,
-            "latency_ms": 173855.297028,
-            "speedup_vs_configured_h100": 6.684743461183281
+            "effective_cycles": 552966974504,
+            "latency_ms": 276483.48725199996,
+            "speedup_vs_configured_h100": 4.203426655063623
           },
           "sd3-medium": {
-            "effective_cycles": 2142140559,
-            "latency_ms": 1071.0702795,
-            "speedup_vs_configured_h100": 1.8597675690617461
+            "effective_cycles": 1119382881,
+            "latency_ms": 559.6914405,
+            "speedup_vs_configured_h100": 3.5589998807566183
           },
           "wan21-14b-81f": {
-            "effective_cycles": 409299341920,
-            "latency_ms": 204649.67096000002,
-            "speedup_vs_configured_h100": 2.5628620194679637
+            "effective_cycles": 274134338400,
+            "latency_ms": 137067.1692,
+            "speedup_vs_configured_h100": 3.8265098204129244
           }
         }
       },
@@ -315,7 +315,7 @@
         }
       }
     },
-    "parameters_sha256": "51584e447ee01b27baf1887985540935e18b02fca4be61e78f14037b3f647e25"
+    "parameters_sha256": "336d3b82b7a4a70d476a321aeae3839647bd73fefb37df777724f0250689fc63"
   },
   "model": "fixed_component_timing",
   "schema_version": 2

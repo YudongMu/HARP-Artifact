@@ -1,6 +1,6 @@
 # Component service timing
 
-The original HARP simulator was calibrated against RTL according to the authors. The main performance experiment reads fixed `service_rates` from each accelerator's [component configuration](../configs/baseline-components/), including [HARP](../configs/baseline-components/harp.json). These effective scheduling rates cover PE, vector, HBM and accelerator-specific engines in work units per modeled cycle. Each accelerator uses the same rates for all six workloads.
+The original HARP simulator was calibrated against RTL according to the authors. The main performance experiment reads fixed `service_rates` from each accelerator's [component configuration](../configs/baseline-components/), including [HARP](../configs/baseline-components/harp.json). These effective scheduling rates cover PE, vector, HBM and accelerator-specific engines in work units per modeled cycle. The DSTAR main experiment selects its author-supplied PE service rate by workload from `workload_pe_service_rates` in [dstar.json](../configs/baseline-components/dstar.json). The other component service rates are shared across workloads.
 
 Run from the repository root with a new output path.
 
@@ -16,4 +16,4 @@ At HARP's configured 2 GHz, the service rate of 73,408.98875447034 logical bytes
 
 The report includes the profile hash and a fingerprint of the component configuration files. The [source manifest](../../manifests/source-tree.sha256) records their individual hashes. Hardware capacities, workload counts and the clock frequency use their existing configurations. The archived release workflow and sensitivity study read the hardware and diagnostic `rates` entries.
 
-The HARP geometric mean is **12.059703×**. Moving calibration into component service rates changes per-task integer rounding. Across all 36 accelerator/workload pairs, the maximum relative change in cycles or latency from the previous evaluation is **0.018064%**, within the 5% acceptance tolerance.
+The HARP geometric mean is **12.059703×** relative to H100 and **3.206407×** relative to DSTAR.

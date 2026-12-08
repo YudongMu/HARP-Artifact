@@ -4,7 +4,7 @@ HARP combines residual-compensated attention windows with selective removal of B
 
 | Workflow | Entry point | Reference result |
 |---|---|---|
-| Six-model component simulation | [Quick start](#performance-reconstruction) | 12.059703× geometric mean against the configured H100 Dense latencies |
+| Six-model component simulation | [Quick start](#performance-reconstruction) | 12.059703× geometric mean against configured H100 Dense and 3.206407× against DSTAR |
 | DiT paired quality | [DiT paired FID](#dit-paired-fid) | Four configurations on 100 matched inputs, plus a 5,000-image Dense and Residual comparison |
 | Wan paired quality | [Wan VBench](#wan-vbench) | **80.274 VBench** for Combined and **80.370** for Dense on the same 22 inputs |
 
@@ -97,7 +97,7 @@ From this checkout, run the updated six workload profiles with the bundled compo
 python3 -B -m hardware.component_study --fixed --out results/component-rtl/evaluation.json
 ~~~
 
-The report contains effective cycles, latency and H100-relative speedup for HARP and the five baselines. HBM service rates are expressed in dense-reference logical bytes per modeled cycle. The HARP geometric mean is **12.059703×**. The [timing method](hardware/docs/COMPONENT-TIMING-METHOD.md) describes component scheduling and the [reference run](results/component-profile-update/evaluation.json) contains the per-workload results.
+The report contains effective cycles, latency and H100-relative speedup for HARP and the five baselines. HBM service rates are expressed in dense-reference logical bytes per modeled cycle. The HARP geometric mean is **12.059703×** relative to configured H100 Dense and **3.206407×** relative to DSTAR. The [timing method](hardware/docs/COMPONENT-TIMING-METHOD.md) describes component scheduling and the [reference run](results/component-profile-update/evaluation.json) contains the per-workload results.
 
 ### Archived release reconstruction
 
