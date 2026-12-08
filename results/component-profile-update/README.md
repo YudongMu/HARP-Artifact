@@ -29,16 +29,6 @@ See the [timing method](../../hardware/docs/COMPONENT-TIMING-METHOD.md) for the 
 | wan21-14b-81f | 1.267920× | 1.110891× | 1.413989× | 1.714814× | 3.826510× | 12.332502× |
 | Geometric mean | 2.237517× | 2.242215× | 2.331614× | 2.420391× | 3.761126× | 12.059703× |
 
-Speedups use the configured H100 latency for each workload. The DSTAR run selects the author-supplied per-workload PE service rates from `workload_pe_service_rates` in [dstar.json](../../hardware/configs/baseline-components/dstar.json).
+Speedups use the configured H100 latency for each workload.
 
 The Matched NPU report contains geometric-mean speedups of **1.334534×**, **3.377618×**, **3.696720×**, **6.735523×** for Residual, PlaneClear, Budget and All. HARP-All uses the component-scheduled HARP latency.
-
-| Workload | DSTAR PE service units/cycle | HARP/DSTAR speedup |
-|---|---:|---:|
-| dit-xl2-512 | 54030.12 | 3.254382× |
-| sd3-medium | 280090.23 | 3.263029× |
-| flux1-dev | 331600.91 | 2.935804× |
-| latte-1 | 69665.94 | 3.515611× |
-| wan21-14b-81f | 208906.78 | 3.222911× |
-| opensora-v13 | 84150.44 | 3.076425× |
-| Geometric mean | — | 3.206407× |

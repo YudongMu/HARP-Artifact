@@ -1,6 +1,6 @@
 # Component service timing
 
-The original HARP simulator was calibrated against RTL according to the authors. The main performance experiment reads fixed `service_rates` from each accelerator's [component configuration](../configs/baseline-components/), including [HARP](../configs/baseline-components/harp.json). These effective scheduling rates cover PE, vector, HBM and accelerator-specific engines in work units per modeled cycle. The DSTAR main experiment selects its author-supplied PE service rate by workload from `workload_pe_service_rates` in [dstar.json](../configs/baseline-components/dstar.json). The other component service rates are shared across workloads.
+The original HARP simulator was calibrated against RTL according to the authors. The main performance experiment reads fixed `service_rates` from each accelerator's [component configuration](../configs/baseline-components/), including [HARP](../configs/baseline-components/harp.json). These effective scheduling rates cover PE, vector, HBM and accelerator-specific engines in work units per modeled cycle.
 
 Run from the repository root with a new output path.
 
